@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Calculateur Paris Combinés - Système 3/4 sets</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Paris Combinés T_T</h1>
+
+        <!-- Section COTES -->
+        <div class="section">
+            <h2>COTES</h2>
+
+            <!-- Match 1 -->
+            <div class="match-block match-1">
+                <div class="match-header">
+                    <span class="match-title">Match 1</span>
+                </div>
+                <div class="match-grid">
+                    <div class="input-group">
+                        <label>3 sets</label>
+                        <input type="text" id="m1-3s" value="3,25" placeholder="3,25" inputmode="decimal">
+                    </div>
+                    <div class="input-group">
+                        <label>4 sets</label>
+                        <input type="text" id="m1-4s" value="2,38" placeholder="2,38" inputmode="decimal">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Match 2 -->
+            <div class="match-block match-2">
+                <div class="match-header">
+                    <span class="match-title">Match 2</span>
+                </div>
+                <div class="match-grid">
+                    <div class="input-group">
+                        <label>3 sets</label>
+                        <input type="text" id="m2-3s" value="3,25" placeholder="3,25" inputmode="decimal">
+                    </div>
+                    <div class="input-group">
+                        <label>4 sets</label>
+                        <input type="text" id="m2-4s" value="2,38" placeholder="2,38" inputmode="decimal">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section COMBINAISONS -->
+        <div class="section">
+            <h2 id="toggle-comb">COMBINAISONS COTES ▼</h2>
+            <div class="grid" id="comb-content">
+                <div class="output-group">
+                    <label>I : (3s x 4s)</label>
+                    <span id="comb-1" class="cote-combinee">7,74</span>
+                </div>
+                <div class="output-group">
+                    <label>II : (3s x 3s)</label>
+                    <span id="comb-2" class="cote-combinee">10,56</span>
+                </div>
+                <div class="output-group">
+                    <label>III : (4s x 3s)</label>
+                    <span id="comb-3" class="cote-combinee">7,74</span>
+                </div>
+                <div class="output-group">
+                    <label>IV : (4s x 4s)</label>
+                    <span id="comb-4" class="cote-combinee">5,66</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section MISES -->
+        <div class="section">
+            <h2>MISES</h2>
+            <div class="grid">
+                <div class="input-group">
+                    <label for="mise-I">Mise I &#128393;</label>
+                    <input type="text" id="mise-I" value="300" placeholder="300" inputmode="numeric">
+                </div>
+                <div class="input-group">
+                    <label for="mise-II">Mise II</label>
+                    <input type="text" id="mise-II" value="300" placeholder="300" inputmode="numeric" readonly
+                        class="readonly-input">
+                </div>
+                <div class="input-group">
+                    <label for="mise-III">Mise III</label>
+                    <input type="text" id="mise-III" value="300" placeholder="300" inputmode="numeric" readonly
+                        class="readonly-input">
+                </div>
+                <div class="input-group">
+                    <label for="mise-IV">Mise IV</label>
+                    <input type="text" id="mise-IV" value="300" placeholder="300" inputmode="numeric" readonly
+                        class="readonly-input">
+                </div>
+            </div>
+            <div class="total-mise-info">
+                <span class="total-mise-label">T :</span>
+                <span id="total-mises-display" class="total-mise-valeur">1 200 AR</span>
+            </div>
+        </div>
+
+        <!-- Section BANKROLL -->
+        <div class="section">
+            <h2 id="toggle-bankroll">BANKROLL ▼</h2>
+            <div class="bankroll-box" id="bankroll-content">
+                <input type="text" id="bankroll" placeholder="Ex: 5000" value="1200" inputmode="numeric">
+                <button id="calc-bankroll">Diviser par 4</button>
+            </div>
+        </div>
+
+        <!-- Section GAINS PAR SCÉNARIO - SIMPLIFIÉE -->
+        <div class="section gains-simples">
+           <h2> GAINS NET : <span class="gain-explication"> (mise x cote) - mise</span> </h2>
+            
+
+            <div class="gains-simples-grid">
+                <div class="gain-simple-item" id="scenario-1">
+                    <span class="gain-simple-label">I : </span>
+                    <span class="gain-simple-valeur" id="gain-1"> 1 122 AR</span>
+                </div>
+                <div class="gain-simple-item" id="scenario-2">
+                    <span class="gain-simple-label">II : </span>
+                    <span class="gain-simple-valeur" id="gain-2">1 968 AR</span>
+                </div>
+                <div class="gain-simple-item" id="scenario-3">
+                    <span class="gain-simple-label">III : </span>
+                    <span class="gain-simple-valeur" id="gain-3">1 122 AR</span>
+                </div>
+                <div class="gain-simple-item" id="scenario-4">
+                    <span class="gain-simple-label">IV : </span>
+                    <span class="gain-simple-valeur" id="gain-4">498 AR</span>
+                </div>
+            </div>
+            <div class="gains-resume">
+                <span class="gains-min">Min : <span id="gain-min">498 AR</span></span>
+                <span class="gains-max">Max : <span id="gain-max">1 968 AR</span></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
